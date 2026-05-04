@@ -1,0 +1,103 @@
+### 1. Criar Paciente
+POST http://localhost:8080/api/pacientes
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "email": "joao@email.com",
+  "telefone": "845000001"
+}
+
+### 2. Criar outro Paciente
+POST http://localhost:8080/api/pacientes
+Content-Type: application/json
+
+{
+  "nome": "Maria Fernanda",
+  "email": "maria@email.com",
+  "telefone": "845000002"
+}
+
+### 3. Listar todos os Pacientes
+GET http://localhost:8080/api/pacientes
+
+### 4. Buscar Paciente por ID
+GET http://localhost:8080/api/pacientes/1
+
+### 5. Criar Médico
+POST http://localhost:8080/api/medicos
+Content-Type: application/json
+
+{
+  "nome": "Dr. António Machava",
+  "especialidade": "Cardiologia",
+  "email": "antonio@clinica.com"
+}
+
+### 6. Criar outro Médico
+POST http://localhost:8080/api/medicos
+Content-Type: application/json
+
+{
+  "nome": "Dra. Sandra Moiane",
+  "especialidade": "Pediatria",
+  "email": "sandra@clinica.com"
+}
+
+### 7. Listar todos os Médicos
+GET http://localhost:8080/api/medicos
+
+### 8. Listar Médicos por Especialidade
+GET http://localhost:8080/api/medicos/especialidade/Cardiologia
+
+### 9. Agendar Consulta
+POST http://localhost:8080/api/consultas
+Content-Type: application/json
+
+{
+  "pacienteId": "1",
+  "medicoId": "1",
+  "dataHora": "2026-06-10T09:00:00"
+}
+
+### 10. Agendar outra Consulta
+POST http://localhost:8080/api/consultas
+Content-Type: application/json
+
+{
+  "pacienteId": "2",
+  "medicoId": "1",
+  "dataHora": "2026-06-10T10:00:00"
+}
+
+### 11. Listar todas as Consultas
+GET http://localhost:8080/api/consultas
+
+### 12. Listar Consultas por Paciente
+GET http://localhost:8080/api/consultas/paciente/1
+
+### 13. Cancelar Consulta
+PATCH http://localhost:8080/api/consultas/1/cancelar
+
+### 14. Concluir Consulta
+PATCH http://localhost:8080/api/consultas/2/concluir
+
+### 15. TESTE DE ERRO - Email duplicado
+POST http://localhost:8080/api/pacientes
+Content-Type: application/json
+
+{
+  "nome": "Outro João",
+  "email": "joao@email.com",
+  "telefone": "845000003"
+}
+
+### 16. TESTE DE ERRO - Horário já ocupado
+POST http://localhost:8080/api/consultas
+Content-Type: application/json
+
+{
+  "pacienteId": "2",
+  "medicoId": "1",
+  "dataHora": "2026-06-10T09:00:00"
+}
